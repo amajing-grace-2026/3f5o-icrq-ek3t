@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Peta Aplikasi Saya</title>
+<meta name="theme-color" content="#0b63c5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f8;--card:#fff;--ink:#17202c;--mut:#5b6778;--line:#dde3ea;--acc:#0b63c5;--on:#fff;--soft:#eaf1fa;
+ --ok:#0f6b3f;--okb:#e0f3e8;--lap:#5a3ea6;--lapb:#ece7fa;--wait:#8a5200;--waitb:#fcefd8}
+@media(prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212b;--ink:#e8edf3;--mut:#9aa8b9;--line:#2b3643;--acc:#7db8ff;--on:#0c1520;--soft:#202d3c;
+ --ok:#7fdca9;--okb:#15362a;--lap:#c3b1ff;--lapb:#2c2548;--wait:#f5c272;--waitb:#3d2e15}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 12px}
+h1{margin:0;font-size:28px;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:var(--mut);max-width:70ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#q{flex:1 1 260px;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.f{padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.f[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+nav{display:flex;gap:6px 16px;margin-top:10px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding-bottom:3px}
+nav a{color:var(--acc);text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+section{margin-top:34px}
+h2{margin:0;font-size:20px}
+h2 small{font-weight:400;font-size:15px;color:var(--mut)}
+.sd{margin:2px 0 14px;color:var(--mut)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+h3{margin:0;font-size:17px;line-height:1.3}
+.b{flex:none;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px}
+.pwa,.web{background:var(--okb);color:var(--ok)}.lap{background:var(--lapb);color:var(--lap)}.wait{background:var(--waitb);color:var(--wait)}
+.c p{margin:0}
+.t{font-size:13.5px;color:var(--mut)}.t b{color:var(--ink);font-weight:600}
+.n{font-size:13.5px;background:var(--waitb);color:var(--wait);padding:6px 10px;border-radius:8px}
+.u{font:12.5px/1.45 Consolas,monospace;color:var(--mut);overflow-wrap:anywhere}
+.a{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.a a,.a button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
+.a .p{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.a a:not(.p):hover,.a button:hover{background:var(--soft)}
+#no{padding:40px 0;color:var(--mut)}
+footer{margin:40px 0;color:var(--mut);font-size:13.5px}
+@media(max-width:600px){nav{display:none}html{scroll-padding-top:20px}.bar{position:static}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1>Peta Aplikasi Saya</h1><p id="sum"></p></header>
+</div>
+<div class="bar"><div class="w">
+ <div class="row"><input id="q" type="search" aria-label="Cari aplikasi" placeholder="Cari nama, fungsi, atau tools, misalnya: PDF, Gemini, stok"><button class="f" data-f="all" aria-pressed="true">Semua</button><button class="f" data-f="on" aria-pressed="false">Online</button><button class="f" data-f="lap" aria-pressed="false">Di laptop</button><button class="f" data-f="wait" aria-pressed="false">Belum online</button></div>
+ <nav id="nav" aria-label="Section"></nav>
+</div></div>
+<main class="w"><div id="out"></div><div id="no" hidden>Tidak ada aplikasi yang cocok. Coba kata lain atau pilih "Semua".</div>
+<footer>Semua link online dicek 10 Desember 2026. Sumber halaman: D:\Claude_Folder\peta-aplikasi\index.html. Link halaman ini sengaja disembunyikan; jangan disebar karena berisi link katalog AGP dan data distributor. Tombol "Buka di laptop" hanya muncul bila halaman dibuka dari file di laptop.</footer></main>
+<script>
+// s: 'pwa' (online, bisa diinstal) | 'web' (online) | 'lap' (jalan di laptop) | 'wait' (belum online)
+// r: nama repo GitHub, link: alamat lain, d: folder, o: file HTML lokal yang bisa langsung dibuka
+// Tambah aplikasi baru = tambah satu baris di section yang sesuai.
+const L='D:\\Claude_Folder\\', S=[
+{id:'harian',t:'Alat harian dan file',d:'Aplikasi Amajing Labs untuk dipakai sehari-hari.',x:[
+ {n:'Amajing Converter',s:'pwa',r:'r5w8-pk3d-n7cz',d:L+'converter',f:'Kumpulan 17 alat file: PDF ke Word dan sebaliknya, gabung/pisah/kompres PDF, ubah format gambar, MP4 ke MP3, potong/kompres/sambung video, dan kalkulator.',k:'pdf-lib, PDF.js, Mammoth, Mediabunny, LAME (MP3), libheif (HEIC), Apps Script (aktivasi)'},
+ {n:'Amajing Player',s:'pwa',r:'lr3i-8m3d-lqir',d:L+'MP3-MP4-Player',f:'Pemutar musik dan video: file sendiri, YouTube, Google Drive, dan radio. Ada playlist, bagikan playlist, dan sleep timer.',k:'YouTube, Google Drive API, Radio Browser'},
+ {n:'Amajing Cuaca',s:'pwa',r:'m4t7-cw2x-h9qd',d:L+'cuaca',f:'Prakiraan cuaca, perkiraan hujan terdekat, dan kualitas udara (ISPU) sesuai lokasi.',k:'Open-Meteo, BigDataCloud, GPS'},
+ {n:'Amajing Timestamp',s:'pwa',r:'p6v3-wq8n-t2kx',d:L+'timestamp',f:'Foto selfie absen/visit dengan cap jam, tanggal, alamat, dan koordinat, lalu bagikan ke WA.',k:'Kamera, GPS, OpenStreetMap/Nominatim, BigDataCloud'},
+ {n:'Amajing Vault',s:'pwa',r:'cms7-d4fj-0vft',d:L+'vault',f:'Brankas file: mengunci file dengan password menjadi .amj. Bekerja tanpa internet.',k:'Enkripsi AES-256-GCM bawaan browser (Web Crypto)'},
+ {n:'Penyusun Jadwal Sound',s:'pwa',r:'js-aqcajmfc',f:'Menyusun jadwal pelayan sound bulanan: tempel daftar izin dari grup WA, jadwal tersusun otomatis, lalu salin ke WA, CSV, atau cetak.',k:'JavaScript, data tersimpan di perangkat'},
+ {n:'SongPlayer',s:'web',r:'SongPlayer',f:'Pemutar MP3/MP4 versi awal, hanya file sendiri. Sudah digantikan Amajing Player.',k:'HTML dan JavaScript'}
+]},
+{id:'riset',t:'Riset market: aplikasi office-like',d:'Uji kemampuan membuat aplikasi seperti Microsoft Office. Rencananya Sheet, lalu Word, lalu PowerPoint.',x:[
+ {n:'Amajing Sheet',s:'pwa',r:'k9rv-x8jl-e3qg',d:L+'sheet',f:'Spreadsheet seperti Excel: 130+ rumus, 9 jenis grafik, format Rupiah dan tanggal Indonesia, filter, urutkan, freeze, gabung sel, buka dan simpan .xlsx/.csv. Bekerja tanpa internet.',k:'JavaScript murni (mesin rumus, grafik, dan pembaca/penulis xlsx sendiri), IndexedDB'},
+ {n:'Amajing Portal',s:'pwa',r:'5bip-xdq3-ghj1',d:L+'portal',f:'Halaman peluncur semua aplikasi dan game Amajing Labs: cari, filter Aplikasi/Game, terakhir dibuka, bisa diinstal.',k:'HTML dan JavaScript, service worker'},
+ {n:'GridCraft (buat-excel-gratis)',s:'wait',b:'Referensi',g:'buat-excel-gratis',f:'Salinan (fork) spreadsheet open-source buatan tim ArtCraft, untuk dipelajari. Bukan buatan sendiri dan tidak ada halaman aplikasinya.',k:'Rust, WebAssembly'}
+]},
+{id:'konten',t:'AI dan konten kreatif',d:'Membuat video, suara, notulen, cerita, dan prompt.',x:[
+ {n:'Amajing Notulen',s:'pwa',r:'hogh-eba8-xowp',d:L+'notulen',f:'Merekam rapat lalu membuat transkrip, terjemahan, ringkasan, subtitle, dan file Word.',k:'Gemini (API key sendiri), mikrofon, pembuat Word sendiri'},
+ {n:'Amajing Video',s:'pwa',r:'zhn5-b6jb-3gsp',d:L+'video',f:'Editor video multi-track: potong, teks, filter, transisi, rekam suara, lalu ekspor.',k:'Mediabunny, ffmpeg.wasm, Canvas'},
+ {n:'Amajing Pembersih Suara',s:'pwa',r:'iuov-1aye-6yfd',f:'Mengurangi desis, dengung listrik, suara kipas, dan dengkuran di rekaman. Hasil WAV atau MP3.',k:'JavaScript, semua diproses di perangkat'},
+ {n:'Suara Kata',s:'web',r:'8s62-nhnu-pbu8',d:L+'tts-app',f:'Mengubah teks menjadi suara Bahasa Indonesia dengan 20 karakter suara, bisa diunduh MP3.',k:'Gemini atau Google Cloud Text-to-Speech (API key sendiri), suara browser'},
+ {n:'Amajing Studio Cerita',s:'pwa',r:'eqnl-dj8s-saqg',d:L+'studio-cerita',f:'Dari ide cerita menjadi prompt siap salin untuk drama video atau komik, plus penyusun halaman komik. Gratis tanpa API.',k:'Salin-tempel ke Gemini web, Google Flow, Google Vids; Canvas'},
+ {n:'Amajing Drama',s:'pwa',r:'rsz8-t5e5-sr0o',d:L+'drama',f:'Dari ide menjadi tokoh, lokasi, storyboard, lalu prompt gabung gambar di Gemini dan prompt video di Google Vids. Sampai 100 episode.',k:'Gemini API key sendiri atau salin-tempel Gemini biasa, IndexedDB; port 8792'},
+ {n:'Prompt Improver',s:'pwa',r:'prompt-improver',d:L+'prompt-improver',f:'Mengubah prompt sederhana menjadi super prompt untuk video, gambar, cerita, dan umum.',k:'Mesin lokal, atau Gemini (API key sendiri)'},
+ {n:'Hitung Token API',s:'web',r:'hitung-token',d:L+'hitung-token',f:'Memperkirakan jumlah token dan biaya bulanan memakai API Claude dan Gemini.',k:'JavaScript, Gemini countTokens'}
+]},
+{id:'asus',t:'Pekerjaan ASUS',d:'Stok, laporan visit, sellout, dan katalog.',x:[
+ {n:'Link ASUS',s:'web',r:'h8m3-qz5t-w2rk',d:L+'asus-links',f:'Halaman kumpulan link ASUS: katalog, stok, dan laporan. Mulai dari sini untuk urusan ASUS.',k:'HTML dan JavaScript'},
+ {n:'Cek Stok Dealer',s:'web',r:'PSI---Dealer',d:L+'psi-dealer',f:'Mencari dealer mana yang punya stok tipe tertentu. Data PSI 4 Desember 2026.',k:'Data Excel PSI, skrip PowerShell untuk update'},
+ {n:'Stok dan Harga Distributor',s:'web',r:'PSI---Search',f:'Mencari stok dan harga laptop di tiap distributor, dengan tombol tanya via WhatsApp.',k:'Data Excel distributor, WhatsApp',w:'Datanya masih per 2 November 2026.'},
+ {n:'Sellout Konverter',s:'pwa',r:'q5w6-evt2-npdq',d:L+'sellout',f:'Mengubah laporan sellout harian dari WhatsApp menjadi Excel rapi.',k:'Pembaca dan pembuat Excel sendiri, Gemini (opsional)'},
+ {n:'Laporan Visit Harian',s:'pwa',r:'ps5z-04pv-h39j',d:L+'visit-harian',f:'Mengisi laporan kunjungan toko harian dan mengunduhnya sebagai Excel sesuai template.',k:'Data 219 toko, pembuat Excel sendiri, tersimpan di perangkat'},
+ {n:'Visit Report',s:'pwa',r:'k7q2-vr9m-x4tz',d:L+'focus-visit',f:'Laporan Focus Store Visit format SOP (Star dan Dealer), survei harga, dan foto. Bisa diisi offline.',k:'Google Apps Script, Sheets, Drive',w:'Catatan terakhir: server Apps Script harus dipasang dulu agar data masuk ke Sheet.'},
+ {n:'Katalog User (SRP)',s:'web',r:'Pricelist_User',d:L+'pricelist-ap',f:'Katalog produk ASUS untuk customer, hanya harga SRP. Bisa filter dan bandingkan.',k:'Data Excel pricelist, skrip PowerShell'},
+ ...[['Victor','k7x3-ap','m4q9-agp'],['David','David-ap','David-agp'],['Kevin','kevin-ap','kevin-agp'],['Felicia','Felicia-ap','felicia-agp'],['Siswo','Siswo-ap','siswo-agp']].map(([n,a,g])=>(
+ {n:'Katalog '+n+' (AP dan AGP)',s:'web',m:[['AP','Pricelist-'+a],['AGP','Pricelist-'+g]],f:'Katalog harga ASUS dengan nomor WhatsApp '+n+'. AP untuk customer/reseller, AGP untuk partner AGP.',k:'Data Excel pricelist, skill update-pricelist-asus, WhatsApp'}))
+]},
+{id:'jual',t:'Produk untuk dijual (perlu direview)',d:'Dibuat semalam 9 Desember 2026 untuk target penjualan. Kunci lisensi dicek di perangkat; link beli belum diisi.',x:[
+ {n:'Halaman review',s:'web',r:'94uo-lktl-rkhy',d:L+'apps untuk di review\\halaman-link',f:'Satu halaman berisi link semua aplikasi batch ini untuk direview.',k:'HTML'},
+ {n:'Amajing TKA SMP Matematika',s:'pwa',r:'q7a4-3chy-xm0v',d:L+'apps untuk di review\\tka-smp',f:'Latihan dan tryout TKA SMP Matematika. Ujian TKA SMP 29 Maret 2027. Harga rencana Rp49.000.',k:'JavaScript, soal dibuat oleh mesin soal sendiri, lisensi bertanda tangan'},
+ {n:'Amajing LKPD Guru',s:'pwa',r:'g0bg-u3ez-z8pl',d:L+'apps untuk di review\\lkpd-guru',f:'Membuat lembar kerja dan soal cetak dalam banyak versi beserta kuncinya untuk guru. Harga rencana Rp59.000.',k:'JavaScript, mesin soal sendiri, lisensi bertanda tangan'},
+ {n:'Amajing Undangan',s:'web',r:'iqrr-ivv3-895a',d:L+'apps untuk di review\\undangan',f:'Membuat undangan digital. Rencana: aplikasi Rp79.000 atau jasa terima jadi Rp149.000.',k:'JavaScript, lisensi bertanda tangan'},
+ {n:'Amajing Puzzle Book Maker',s:'web',r:'vdi1-jxy6-4cla',d:L+'apps untuk di review\\puzzle-book',f:'Membuat buku puzzle berbahasa Inggris untuk pasar luar negeri. Harga rencana 27 dolar.',k:'JavaScript, lisensi bertanda tangan'}
+]},
+{id:'bisnis',t:'Bisnis dan toko',d:'Untuk usaha sendiri atau klien.',x:[
+ {n:'Berkah Absen',s:'pwa',r:'Berkah-Absen',d:L+'absensi',f:'Absensi karyawan dengan foto dan radius lokasi, plus laporan aktivitas, untuk Berkah Media Technology.',k:'Google Apps Script, Sheets, Drive, GPS, peta OpenStreetMap',w:'Masih mode demo: alamat server belum diisi.'},
+ {n:'Amajing Rekap PO',s:'pwa',r:'Rekap-PO',app:'app/',d:L+'rekap-po',f:'Mengubah chat pesanan WhatsApp menjadi rekap PO. Ada halaman promosi dan aplikasinya.',k:'Gemini lewat Apps Script, Sheets (lisensi)',w:'Masih mode demo: alamat server belum diisi.'},
+ {n:'SiapNawar',s:'wait',b:'Belum diluncurkan',d:L+'ai-agents\\projects\\hpp-nonkuliner',f:'Menghitung harga order konveksi dan sablon custom. Dibuat oleh tim AI agent.',k:'Next.js, Supabase, Google Analytics, Vercel',w:'Belum resmi diluncurkan, jangan dibagikan dulu.'}
+]},
+{id:'game',t:'Game',d:'Langsung main di browser.',x:[
+ {n:'Neon Rush',s:'pwa',r:'Gamebalap',d:'D:\\Private\\_Ai Tools for sale\\Neon Rush - NFSU',f:'Balap jalanan malam 3D di kota Malang: tuning, drift, dan drag.',k:'Three.js, data peta Malang'},
+ {n:'Warung Kopi Naik Kelas',s:'pwa',r:'ul8v-ddod-vdh3',d:L+'game-warung-kopi',f:'Simulasi usaha 30 hari, dari gerobak kopi menjadi kafe.',k:'Canvas 2D, Amajing Game Studio'},
+ {n:'Ojek Hujan',s:'pwa',r:'5gcx-64k1-i1w1',d:L+'game-ojek-hujan',f:'Game ojek tampak atas di tengah hujan. Masih demo, pengembangan dihentikan.',k:'Canvas 2D, Amajing Game Studio'},
+ {n:'Dunia Awal',s:'web',r:'dunia-awal',d:L+'dunia-awal',f:'Simulasi dunia dari Adam dan Hawa sampai peradaban modern.',k:'Canvas 2D, AI berbasis aturan (tanpa API)'},
+ {n:'Super Web Bros 2D',s:'web',r:'BelajarBikinGame',d:'D:\\Private\\_Ai Tools for sale\\Game Mario Bross',f:'Game platformer 2D, proyek belajar bikin game.',k:'HTML dan JavaScript'}
+]},
+{id:'edu',t:'Edukasi',d:'Bahan belajar.',x:[
+ {n:'Arsitek Alat Peraga SD Kelas 4',s:'web',r:'kelas4SD',f:'Membuat rancangan alat peraga dan kartu cetak untuk SD kelas 4 (Kurikulum Merdeka).',k:'Google AI Studio (API key sendiri)'},
+ {n:'Amajing Tryout TKA',s:'wait',d:L+'tka',o:'tka/index.html',f:'Bank soal dan tryout TKA untuk SD (Matematika dan Bahasa Indonesia), rencananya dijual.',k:'JavaScript, Python (penyusun dan pengecek soal)'},
+ {n:'English for Work',s:'wait',d:L+'english-for-work',o:'english-for-work/index.html',f:'Kursus Bahasa Inggris untuk karyawan: video, kuis, dan nilai speaking oleh AI. Baru Lesson 1 yang punya naskah video.',k:'Gemini, Apps Script, Google Drive'},
+ {n:'Teman Kuliah',s:'wait',d:L+'asisten-mahasiswa',o:'asisten-mahasiswa/index.html',f:'Asisten AI untuk mahasiswa dengan kode akses berlangganan. Masih demo.',k:'Claude atau Gemini, Apps Script, Sheets'}
+]},
+{id:'laptop',t:'Aplikasi di laptop',d:'Tidak online, dijalankan dari laptop ini.',x:[
+ {n:'Amajing AI Offline',s:'lap',d:L+'ai-offline',f:'AI tanpa internet: chat, membuat gambar, mengubah suara ke teks, dan membuat video.',k:'Ollama (Qwen), OpenVINO, FLUX, Whisper, LTX-Video',h:'Klik dua kali ikon "Amajing AI Offline" di Desktop.'},
+ {n:'Amajing Shorts',s:'lap',d:L+'youtube\\studio',f:'Membuat YouTube Shorts: ide, naskah, suara, video, persetujuan, lalu upload ke channel.',k:'Python, Gemini, YouTube Data API, ffmpeg',h:'Klik dua kali ikon "Amajing Shorts" di Desktop.'},
+ {n:'Amajing Perintah',s:'lap',d:L+'perintah',f:'Mengirim perintah dari HP (ketik atau suara) ke Claude Code di laptop, lalu melihat hasil kerjanya. Saat ini hanya di WiFi yang sama; akses dari luar jaringan lewat Tailscale belum dibuat.',k:'PowerShell, C#, Claude Code',h:'Jalankan "Amajing Perintah.cmd" di foldernya.'},
+ {n:'Amajing Remote',s:'lap',d:L+'remote',f:'Mengendalikan laptop dari HP dengan scan QR, di WiFi yang sama.',k:'PowerShell, C#',h:'Jalankan "Amajing Remote.cmd" di foldernya.'},
+ {n:'PDF Tools',s:'lap',d:L+'pdf-tools',o:'pdf-tools/index.html',f:'Alat PDF versi awal. Sebagian besar kebutuhannya sudah ada di Amajing Converter.',k:'Pustaka PDF dari CDN'},
+ {n:'Amajing Game Studio',s:'lap',d:L+'amajing-game-studio',f:'Template untuk membuat game baru bersama Claude Code (perintah /buat-game).',k:'Claude Code, PowerShell'},
+ {n:'Perusahaan AI',s:'lap',d:L+'perusahaan-ai',f:'Kantor berisi 8 karyawan AI ditambah COO untuk bisnis produk digital.',k:'Claude Code (subagent)'},
+ {n:'Tim AI Agent',s:'lap',d:L+'ai-agents',f:'Tim 8 agent yang riset, merancang, dan membangun produk, dengan persetujuan lewat Telegram.',k:'Claude API, Python di WSL, SQLite, Telegram'}
+]},
+{id:'auto',t:'Otomatis di Google',d:'Berjalan di akun Google, tanpa halaman aplikasi.',x:[
+ {n:'Amajing Email Agent',s:'lap',b:'Google',d:L+'amajing-email-agent',f:'Setiap jam 7 pagi merangkum email Amajing Labs dan mengirimnya ke Telegram.',k:'Apps Script, Gmail, Gemini, Telegram'},
+ {n:'AI Agent versi Google',s:'wait',b:'Perlu dipasang',d:L+'ai-agent-google',f:'Tim AI Agent produk digital versi Google, jalan tanpa laptop.',k:'Gemini, Apps Script, Sheets'}
+]},
+{id:'draft',t:'Sudah dibuat, belum online',d:'Ada di folder laptop dan bisa dilanjutkan kapan saja.',x:[
+ {n:'DramaKilat AI',s:'wait',d:L+'dramakilat',o:'dramakilat/index.html',f:'Membuat video drama pendek dari ide: naskah, gambar, suara, dan subtitle. Rencananya dijual.',k:'Gemini (API key pembeli), Canvas, Apps Script (lisensi)'},
+ {n:'POS Toko',s:'wait',d:L+'pos-toko',f:'Kasir, gudang, dan laporan laba rugi FIFO dengan hak akses owner, kasir, dan gudang.',k:'Google Apps Script, Sheets'},
+ {n:'Cari Laptop yang Pas',s:'wait',d:L+'laptop-leads-agent',o:'laptop-leads-agent/index.html',f:'Chat AI untuk toko Cash Computer: merekomendasikan laptop dan mencatat calon pembeli.',k:'Claude, Apps Script, Sheets'},
+ {n:'Ngebut Malang',s:'wait',d:L+'malang-moto',o:'malang-moto/index.html',f:'Game balap motor sudut pandang pengendara di jalanan asli Malang.',k:'Three.js, OpenStreetMap'}
+]},
+{id:'lain',t:'Repo lain',d:'Salinan proyek orang lain (fork) dan repo kosong.',x:[
+ {n:'Open Generative AI',s:'web',r:'angin-selatan',f:'Studio gambar dan video AI. Salinan proyek Anil-matcha, bukan buatan sendiri.',k:'MuAPI'},
+ {n:'Cultiv TikTok Affiliate',s:'web',r:'cultiv-tiktok-ai-affiliate-platform',f:'Riset produk dan konten TikTok affiliate. Salinan proyek bhottu; link-nya hanya menampilkan keterangan proyek.',k:'Proyek pihak lain'},
+ {n:'EasyRPG Editor',s:'wait',b:'Referensi',g:'Editor',f:'Salinan (fork) editor game mirip RPG Maker dari proyek EasyRPG. Bukan buatan sendiri dan tidak ada halaman aplikasinya.',k:'C++, Qt'},
+ {n:'uc5i-sk1k-jkj2',s:'wait',b:'Tidak aktif',g:'uc5i-sk1k-jkj2',f:'Repo tanpa aplikasi, dibuat 3 Desember 2026.',k:'Belum ada'}
+]}];
+const P='https://amajing-grace-2026.github.io/',G='https://github.com/amajing-grace-2026/';
+const B={pwa:'PWA online',web:'Web online',lap:'Di laptop',wait:'Belum online'};
+const E=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ln=(u,t,p)=>`<a ${p?'class="p" ':''}href="${E(u)}" target="_blank" rel="noopener">${t}</a>`;
+function card(a){
+ let btn='',url='',copy='';
+ if(a.m){a.m.forEach(([t,r])=>{btn+=ln(P+r+'/','Buka '+t,1);url+=P+r+'/<br>'});a.m.forEach(([t,r])=>btn+=ln(G+r,'Repo '+t))}
+ else{
+  const u=a.link||(a.r&&P+a.r+'/'+(a.app||''));
+  if(u){btn+=ln(u,'Buka aplikasi',1);url=E(u);copy=u}
+  if(a.app)btn+=ln(P+a.r+'/','Halaman promosi');
+  if(a.o&&location.protocol=='file:')btn+=ln('file:///D:/Claude_Folder/'+a.o,'Buka di laptop',1);
+  if(a.r||a.g)btn+=ln(G+(a.r||a.g),'Repo GitHub');
+ }
+ if(copy)btn+=`<button data-c="${E(copy)}">Salin link</button>`;
+ else if(a.d)btn+=`<button data-c="${E(a.d)}">Salin alamat folder</button>`;
+ return `<article class="c"><div class="h"><h3>${E(a.n)}</h3><span class="b ${a.s}">${a.b||B[a.s]}</span></div><p>${E(a.f)}</p><p class="t"><b>Tools:</b> ${E(a.k)}</p>${a.h?`<p class="t"><b>Cara buka:</b> ${E(a.h)}</p>`:''}${a.w?`<p class="n">${E(a.w)}</p>`:''}<p class="u">${url}${a.d?(url&&!a.m?'<br>':'')+E(a.d):''}</p><div class="a">${btn}</div></article>`}
+let flt='all';const $=i=>document.getElementById(i);
+const ok=a=>flt=='all'||(flt=='on'?a.s=='pwa'||a.s=='web':a.s==flt);
+function draw(){
+ const q=$('q').value.toLowerCase().trim().split(/\s+/);let h='',nv='';
+ S.forEach(s=>{const x=s.x.filter(a=>ok(a)&&q.every(w=>(s.t+JSON.stringify(a)+B[a.s]).toLowerCase().includes(w)));
+  if(x.length){h+=`<section id="${s.id}"><h2>${s.t} <small>${x.length}</small></h2><p class="sd">${s.d}</p><div class="g">${x.map(card).join('')}</div></section>`;nv+=`<a href="#${s.id}">${s.t}</a>`}});
+ $('out').innerHTML=h;$('nav').innerHTML=nv;$('no').hidden=!!h}
+const all=S.flatMap(s=>s.x),c=k=>all.filter(a=>k.includes(a.s)).length;
+$('sum').textContent=`${all.length} aplikasi dan proyek: ${c(['pwa','web'])} online (${c(['pwa'])} di antaranya PWA yang bisa diinstal), ${c(['lap'])} di laptop atau Google, ${c(['wait'])} belum online.`;
+$('q').oninput=draw;
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.f){flt=b.dataset.f;document.querySelectorAll('.f').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()}
+ if(b.dataset.c){const o=b.dataset.l||(b.dataset.l=b.textContent);
+  try{await navigator.clipboard.writeText(b.dataset.c)}catch{const t=document.createElement('textarea');t.value=b.dataset.c;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
+  b.textContent='Tersalin';setTimeout(()=>b.textContent=o,1400)}});
+draw();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
