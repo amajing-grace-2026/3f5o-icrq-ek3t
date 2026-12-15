@@ -62,7 +62,7 @@ footer{margin:40px 0;color:var(--mut);font-size:13.5px}
  <nav id="nav" aria-label="Section"></nav>
 </div></div>
 <main class="w"><div id="out"></div><div id="no" hidden>Tidak ada aplikasi yang cocok. Coba kata lain atau pilih "Semua".</div>
-<footer>Semua link online dicek 10 Desember 2026, terakhir diperbarui 14 Desember 2026. Sumber halaman: D:\Claude_Folder\peta-aplikasi\index.html. Link halaman ini sengaja disembunyikan; jangan disebar karena berisi link katalog AGP dan data distributor. Tombol "Buka di laptop" hanya muncul bila halaman dibuka dari file di laptop.</footer></main>
+<footer>Semua link online dicek 10 Desember 2026, terakhir diperbarui 15 Desember 2026. Sumber halaman: D:\Claude_Folder\peta-aplikasi\index.html. Link halaman ini sengaja disembunyikan; jangan disebar karena berisi link katalog AGP dan data distributor. Tombol "Buka di laptop" hanya muncul bila halaman dibuka dari file di laptop.</footer></main>
 <script>
 // s: 'pwa' (online, bisa diinstal) | 'web' (online) | 'lap' (jalan di laptop) | 'wait' (belum online)
 // r: nama repo GitHub, link: alamat lain, d: folder, o: file HTML lokal yang bisa langsung dibuka
@@ -80,7 +80,7 @@ const L='D:\\Claude_Folder\\', S=[
 ]},
 {id:'riset',t:'Riset market: aplikasi office-like',d:'Uji kemampuan membuat aplikasi seperti Microsoft Office. Rencananya Sheet, lalu Word, lalu PowerPoint.',x:[
  {n:'Amajing Sheet',s:'pwa',r:'k9rv-x8jl-e3qg',d:L+'sheet',f:'Spreadsheet seperti Excel: 130+ rumus, 9 jenis grafik, format Rupiah dan tanggal Indonesia, filter, urutkan, freeze, gabung sel, buka dan simpan .xlsx/.csv. Bekerja tanpa internet.',k:'JavaScript murni (mesin rumus, grafik, dan pembaca/penulis xlsx sendiri), IndexedDB'},
- {n:'Amajing Portal',s:'pwa',r:'5bip-xdq3-ghj1',d:L+'portal',f:'Halaman peluncur semua aplikasi dan game Amajing Labs: cari, filter Aplikasi/Game, terakhir dibuka, bisa diinstal.',k:'HTML dan JavaScript, service worker'},
+ {n:'Amajing Portal',s:'pwa',r:'5bip-xdq3-ghj1',d:L+'portal',f:'Portal 6 game dan 9 aplikasi Amajing Labs: katalog, halaman tiap game, lanjut bermain, rekor, koin gratis, dan misi harian.',k:'HTML dan JavaScript, service worker'},
  {n:'GridCraft (buat-excel-gratis)',s:'wait',b:'Referensi',g:'buat-excel-gratis',f:'Salinan (fork) spreadsheet open-source buatan tim ArtCraft, untuk dipelajari. Bukan buatan sendiri dan tidak ada halaman aplikasinya.',k:'Rust, WebAssembly'}
 ]},
 {id:'konten',t:'AI dan konten kreatif',d:'Membuat video, suara, notulen, cerita, dan prompt.',x:[
@@ -120,6 +120,7 @@ const L='D:\\Claude_Folder\\', S=[
  {n:'Neon Rush',s:'pwa',r:'Gamebalap',d:'D:\\Private\\_Ai Tools for sale\\Neon Rush - NFSU',f:'Balap jalanan malam 3D di kota Malang: tuning, drift, dan drag.',k:'Three.js, data peta Malang'},
  {n:'Warung Kopi Naik Kelas',s:'pwa',r:'ul8v-ddod-vdh3',d:L+'game-warung-kopi',f:'Simulasi usaha 30 hari, dari gerobak kopi menjadi kafe.',k:'Canvas 2D, Amajing Game Studio'},
  {n:'Ojek Hujan',s:'pwa',r:'5gcx-64k1-i1w1',d:L+'game-ojek-hujan',f:'Game ojek tampak atas di tengah hujan. Masih demo, pengembangan dihentikan.',k:'Canvas 2D, Amajing Game Studio'},
+ {n:'Ngebut Malang',s:'web',r:'9g6v-wpau-xb59',d:L+'malang-moto',f:'Game balap motor sudut pandang pengendara di jalanan asli Malang. Bisa di HP dengan tombol sentuh.',k:'Three.js, OpenStreetMap'},
  {n:'Toko Komputer',s:'web',r:'ti35-1ipi-t3en',d:L+'game-toko-komputer',f:'Simulasi toko komputer isometrik: dari Store Sales, Store Manager, sampai Owner jaringan cabang. Ada mode demo 10 menit.',k:'Phaser 4, TypeScript, Vite'},
  {n:'Dunia Awal',s:'web',r:'dunia-awal',d:L+'dunia-awal',f:'Simulasi dunia dari Adam dan Hawa sampai peradaban modern.',k:'Canvas 2D, AI berbasis aturan (tanpa API)'},
  {n:'Super Web Bros 2D',s:'web',r:'BelajarBikinGame',d:'D:\\Private\\_Ai Tools for sale\\Game Mario Bross',f:'Game platformer 2D, proyek belajar bikin game.',k:'HTML dan JavaScript'}
@@ -147,8 +148,7 @@ const L='D:\\Claude_Folder\\', S=[
 {id:'draft',t:'Sudah dibuat, belum online',d:'Ada di folder laptop dan bisa dilanjutkan kapan saja.',x:[
  {n:'DramaKilat AI',s:'wait',d:L+'dramakilat',o:'dramakilat/index.html',f:'Membuat video drama pendek dari ide: naskah, gambar, suara, dan subtitle. Rencananya dijual.',k:'Gemini (API key pembeli), Canvas, Apps Script (lisensi)'},
  {n:'POS Toko',s:'wait',d:L+'pos-toko',f:'Kasir, gudang, dan laporan laba rugi FIFO dengan hak akses owner, kasir, dan gudang.',k:'Google Apps Script, Sheets'},
- {n:'Cari Laptop yang Pas',s:'wait',d:L+'laptop-leads-agent',o:'laptop-leads-agent/index.html',f:'Chat AI untuk toko Cash Computer: merekomendasikan laptop dan mencatat calon pembeli.',k:'Claude, Apps Script, Sheets'},
- {n:'Ngebut Malang',s:'wait',d:L+'malang-moto',o:'malang-moto/index.html',f:'Game balap motor sudut pandang pengendara di jalanan asli Malang.',k:'Three.js, OpenStreetMap'}
+ {n:'Cari Laptop yang Pas',s:'wait',d:L+'laptop-leads-agent',o:'laptop-leads-agent/index.html',f:'Chat AI untuk toko Cash Computer: merekomendasikan laptop dan mencatat calon pembeli.',k:'Claude, Apps Script, Sheets'}
 ]},
 {id:'lain',t:'Repo lain',d:'Salinan proyek orang lain (fork) dan repo kosong.',x:[
  {n:'Open Generative AI',s:'web',r:'angin-selatan',f:'Studio gambar dan video AI. Salinan proyek Anil-matcha, bukan buatan sendiri.',k:'MuAPI'},
