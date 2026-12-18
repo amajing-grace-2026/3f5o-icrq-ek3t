@@ -62,7 +62,7 @@ footer{margin:40px 0;color:var(--mut);font-size:13.5px}
  <nav id="nav" aria-label="Section"></nav>
 </div></div>
 <main class="w"><div id="out"></div><div id="no" hidden>Tidak ada aplikasi yang cocok. Coba kata lain atau pilih "Semua".</div>
-<footer>Semua link online dicek 10 Desember 2026, terakhir diperbarui 15 Desember 2026. Sumber halaman: D:\Claude_Folder\peta-aplikasi\index.html. Link halaman ini sengaja disembunyikan; jangan disebar karena berisi link katalog AGP dan data distributor. Tombol "Buka di laptop" hanya muncul bila halaman dibuka dari file di laptop.</footer></main>
+<footer>Semua link online dicek 18 Desember 2026, terakhir diperbarui 15 Desember 2026. Sumber halaman: D:\Claude_Folder\peta-aplikasi\index.html. Link halaman ini sengaja disembunyikan; jangan disebar karena berisi link katalog AGP dan data distributor. Tombol "Buka di laptop" hanya muncul bila halaman dibuka dari file di laptop.</footer></main>
 <script>
 // s: 'pwa' (online, bisa diinstal) | 'web' (online) | 'lap' (jalan di laptop) | 'wait' (belum online)
 // r: nama repo GitHub, link: alamat lain, d: folder, o: file HTML lokal yang bisa langsung dibuka
@@ -84,7 +84,9 @@ const L='D:\\Claude_Folder\\', S=[
  {n:'GridCraft (buat-excel-gratis)',s:'wait',b:'Referensi',g:'buat-excel-gratis',f:'Salinan (fork) spreadsheet open-source buatan tim ArtCraft, untuk dipelajari. Bukan buatan sendiri dan tidak ada halaman aplikasinya.',k:'Rust, WebAssembly'}
 ]},
 {id:'konten',t:'AI dan konten kreatif',d:'Membuat video, suara, notulen, cerita, dan prompt.',x:[
- {n:'Amajing Notulen',s:'pwa',r:'hogh-eba8-xowp',d:L+'notulen',f:'Merekam rapat lalu membuat transkrip, terjemahan, ringkasan, subtitle, dan file Word.',k:'Gemini (API key sendiri), mikrofon, pembuat Word sendiri'},
+ {n:'Amajing Notulen (v1)',s:'pwa',r:'hogh-eba8-xowp',d:L+'notulen',f:'Versi yang dipakai untuk rapat. Merekam rapat lalu membuat transkrip, terjemahan, ringkasan, subtitle, dan file Word.',k:'Gemini (API key sendiri), mikrofon, pembuat Word sendiri'},
+ {n:'Amajing Notulen v2',s:'pwa',r:'7pnm-zu1i-sx6q',d:L+'amajing-notulen-v2',f:'Notulen versi baru: semua fitur v1 ditambah penjernih suara saat merekam, simpan rekaman asli, dan tombol Perbaiki audio untuk rekaman yang sudah jadi. Riwayat dan API key sama dengan v1.',k:'Gemini (API key sendiri), RNNoise, Web Audio, WebCodecs'},
+ {n:'Amajing Cantik',s:'pwa',r:'fgjy-id6z-fg7t',d:L+'cantik',f:'Mempercantik wajah di foto secara otomatis: haluskan kulit, cerahkan, warna bibir, besarkan mata, rampingkan wajah, lengan, dan badan. Sebelum dan sesudah bisa dibandingkan.',k:'MediaPipe (deteksi wajah dan pose), mesin edit foto sendiri'},
  {n:'Amajing Video',s:'pwa',r:'zhn5-b6jb-3gsp',d:L+'video',f:'Editor video multi-track: potong, teks, filter, transisi, rekam suara, lalu ekspor.',k:'Mediabunny, ffmpeg.wasm, Canvas'},
  {n:'Amajing Pembersih Suara',s:'pwa',r:'iuov-1aye-6yfd',f:'Mengurangi desis, dengung listrik, suara kipas, dan dengkuran di rekaman. Hasil WAV atau MP3.',k:'JavaScript, semua diproses di perangkat'},
  {n:'Suara Kata',s:'web',r:'8s62-nhnu-pbu8',d:L+'tts-app',f:'Mengubah teks menjadi suara Bahasa Indonesia dengan 20 karakter suara, bisa diunduh MP3.',k:'Gemini atau Google Cloud Text-to-Speech (API key sendiri), suara browser'},
@@ -99,6 +101,7 @@ const L='D:\\Claude_Folder\\', S=[
  {n:'Stok dan Harga Distributor',s:'web',r:'PSI---Search',f:'Mencari stok dan harga laptop di tiap distributor, dengan tombol tanya via WhatsApp.',k:'Data Excel distributor, WhatsApp',w:'Datanya masih per 2 November 2026.'},
  {n:'Sellout Konverter',s:'pwa',r:'q5w6-evt2-npdq',d:L+'sellout',f:'Mengubah laporan sellout harian dari WhatsApp menjadi Excel rapi.',k:'Pembaca dan pembuat Excel sendiri, Gemini (opsional)'},
  {n:'Laporan Visit Harian',s:'pwa',r:'ps5z-04pv-h39j',d:L+'visit-harian',f:'Mengisi laporan kunjungan toko harian dan mengunduhnya sebagai Excel sesuai template. Activities bisa diambil dari Amajing Notulen, SKU Best Sellout dari Sellout Konverter, dan Frontliner Upload dari List_ID.xlsx.',k:'Data 219 toko, pembuat Excel sendiri, tersimpan di perangkat, terhubung ke Notulen dan Sellout Konverter'},
+ {n:'Promo Sell Out',s:'web',r:'fo3u-b4lj-bkyt',d:L+'promo-des',f:'Ringkasan program promo sell out ASUS bulanan per model, dikunci password.',k:'Python (dari program letter dan Excel), enkripsi AES',w:'8 model masih perlu dicocokkan dengan program letter asli.'},
  {n:'Visit Report',s:'pwa',r:'k7q2-vr9m-x4tz',d:L+'focus-visit',f:'Laporan Focus Store Visit format SOP (Star dan Dealer), survei harga, dan foto. Bisa diisi offline.',k:'Google Apps Script, Sheets, Drive',w:'Catatan terakhir: server Apps Script harus dipasang dulu agar data masuk ke Sheet.'},
  {n:'Katalog User (SRP)',s:'web',r:'Pricelist_User',d:L+'pricelist-ap',f:'Katalog produk ASUS untuk customer, hanya harga SRP. Bisa filter dan bandingkan.',k:'Data Excel pricelist, skrip PowerShell'},
  ...[['Victor','k7x3-ap','m4q9-agp'],['David','David-ap','David-agp'],['Kevin','kevin-ap','kevin-agp'],['Felicia','Felicia-ap','felicia-agp'],['Siswo','Siswo-ap','siswo-agp']].map(([n,a,g])=>(
@@ -114,10 +117,12 @@ const L='D:\\Claude_Folder\\', S=[
 {id:'bisnis',t:'Bisnis dan toko',d:'Untuk usaha sendiri atau klien.',x:[
  {n:'Berkah Absen',s:'pwa',r:'Berkah-Absen',d:L+'absensi',f:'Absensi karyawan dengan foto dan radius lokasi, plus laporan aktivitas, untuk Berkah Media Technology.',k:'Google Apps Script, Sheets, Drive, GPS, peta OpenStreetMap',w:'Masih mode demo: alamat server belum diisi.'},
  {n:'Amajing Rekap PO',s:'pwa',r:'Rekap-PO',app:'app/',d:L+'rekap-po',f:'Mengubah chat pesanan WhatsApp menjadi rekap PO. Ada halaman promosi dan aplikasinya.',k:'Gemini lewat Apps Script, Sheets (lisensi)',w:'Masih mode demo: alamat server belum diisi.'},
+ {n:'Amajing Ads',s:'web',r:'e87t-4erk-nvyy',app:'dasbor/',d:L+'ads-agency',f:'Agensi iklan AI untuk usaha lokal Malang: halaman promosi, pembuat contoh iklan, halaman pitch per toko, dan dasbor HP untuk menyetujui pesan dan mengelola calon klien.',k:'Canvas (template iklan), Apps Script, Google Sheet CRM',w:'Server Apps Script untuk dasbor belum dipasang.'},
  {n:'SiapNawar',s:'wait',b:'Belum diluncurkan',d:L+'ai-agents\\projects\\hpp-nonkuliner',f:'Menghitung harga order konveksi dan sablon custom. Dibuat oleh tim AI agent.',k:'Next.js, Supabase, Google Analytics, Vercel',w:'Belum resmi diluncurkan, jangan dibagikan dulu.'}
 ]},
 {id:'game',t:'Game',d:'Langsung main di browser.',x:[
  {n:'Neon Rush',s:'pwa',r:'Gamebalap',d:'D:\\Private\\_Ai Tools for sale\\Neon Rush - NFSU',f:'Balap jalanan malam 3D di kota Malang: tuning, drift, dan drag.',k:'Three.js, data peta Malang'},
+ {n:'Amajing Defender',s:'pwa',r:'wm9d-83sq-y1cx',d:L+'tower-defense',f:'Game tower defense: 10 level dan 8 jenis menara. Skor masuk ke Amajing Portal.',k:'Canvas, sprite dari Blender'},
  {n:'Warung Kopi Naik Kelas',s:'pwa',r:'ul8v-ddod-vdh3',d:L+'game-warung-kopi',f:'Simulasi usaha 30 hari, dari gerobak kopi menjadi kafe.',k:'Canvas 2D, Amajing Game Studio'},
  {n:'Ojek Hujan',s:'pwa',r:'5gcx-64k1-i1w1',d:L+'game-ojek-hujan',f:'Game ojek tampak atas di tengah hujan. Masih demo, pengembangan dihentikan.',k:'Canvas 2D, Amajing Game Studio'},
  {n:'Ngebut Malang',s:'web',r:'9g6v-wpau-xb59',d:L+'malang-moto',f:'Game balap motor sudut pandang pengendara di jalanan asli Malang. Bisa di HP dengan tombol sentuh.',k:'Three.js, OpenStreetMap'},
@@ -136,6 +141,7 @@ const L='D:\\Claude_Folder\\', S=[
  {n:'Amajing Shorts',s:'lap',d:L+'youtube\\studio',f:'Membuat YouTube Shorts dan video panjang: ide, naskah, suara, video, persetujuan, lalu upload ke channel. Ada menu Pemakaian (sisa jatah) dan Klip 3D (pembuka animasi laptop 3D).',k:'Python, Gemini, YouTube Data API, ffmpeg, Blender',h:'Klik dua kali ikon "Amajing Shorts" di Desktop.',w:'Update 14 Des 2026: menu Klip 3D sudah selesai dan diuji. Membuat klip laptop 3D (Shorts 9:16 atau video panjang 16:9, 5 atau 10 detik) lalu memasangnya sebagai pembuka video. Perlu kamu cek: buka Klip 3D, tonton klip "Amajing Labs" yang sudah ada, lalu coba pasang ke satu video yang belum diupload.'},
  {n:'Amajing Perintah',s:'lap',d:L+'perintah',f:'Mengirim perintah dari HP (ketik atau suara) ke Claude Code di laptop, lalu melihat hasil kerjanya. Saat ini hanya di WiFi yang sama; akses dari luar jaringan lewat Tailscale belum dibuat.',k:'PowerShell, C#, Claude Code',h:'Jalankan "Amajing Perintah.cmd" di foldernya.'},
  {n:'Amajing Remote',s:'lap',d:L+'remote',f:'Mengendalikan laptop dari HP dengan scan QR, di WiFi yang sama.',k:'PowerShell, C#',h:'Jalankan "Amajing Remote.cmd" di foldernya.'},
+ {n:'Amajing Snip',s:'lap',d:L+'screenshot-ringan',f:'Aplikasi screenshot Windows: hasilnya otomatis kecil (di bawah 5 MB), tersimpan ke folder, dan langsung tersalin.',k:'PowerShell',h:'Cari "Amajing Snip" di Start. Installer ada di folder dist.'},
  {n:'PDF Tools',s:'lap',d:L+'pdf-tools',o:'pdf-tools/index.html',f:'Alat PDF versi awal. Sebagian besar kebutuhannya sudah ada di Amajing Converter.',k:'Pustaka PDF dari CDN'},
  {n:'Amajing Game Studio',s:'lap',d:L+'amajing-game-studio',f:'Template untuk membuat game baru bersama Claude Code (perintah /buat-game).',k:'Claude Code, PowerShell'},
  {n:'Perusahaan AI',s:'lap',d:L+'perusahaan-ai',f:'Kantor berisi 8 karyawan AI ditambah COO untuk bisnis produk digital.',k:'Claude Code (subagent)'},
