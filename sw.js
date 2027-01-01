@@ -1,5 +1,5 @@
 // Ganti CACHE_NAME setiap rilis. Network-first: selalu ambil versi terbaru bila online.
-const CACHE_NAME = 'peta-v7';
+const CACHE_NAME = 'peta-v8';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png', 'favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(FILES))); self.skipWaiting(); });
 // Cache Storage dipakai bersama semua aplikasi di origin ini: hapus hanya cache lama milik sendiri
