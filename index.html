@@ -62,7 +62,7 @@ footer{margin:40px 0;color:var(--mut);font-size:13.5px}
  <nav id="nav" aria-label="Section"></nav>
 </div></div>
 <main class="w"><div id="out"></div><div id="no" hidden>Tidak ada aplikasi yang cocok. Coba kata lain atau pilih "Semua".</div>
-<footer>Semua link online dicek 18 Desember 2026, terakhir diperbarui 1 Januari 2027. Sumber halaman: D:\Claude_Folder\peta-aplikasi\index.html. Link halaman ini sengaja disembunyikan; jangan disebar karena berisi link katalog AGP dan data distributor. Tombol "Buka di laptop" hanya muncul bila halaman dibuka dari file di laptop.</footer></main>
+<footer>Semua link online dicek 1 Januari 2027, terakhir diperbarui 1 Januari 2027. Sumber halaman: D:\Claude_Folder\peta-aplikasi\index.html. Link halaman ini sengaja disembunyikan; jangan disebar karena berisi link katalog AGP dan data distributor. Tombol "Buka di laptop" hanya muncul bila halaman dibuka dari file di laptop.</footer></main>
 <script>
 // s: 'pwa' (online, bisa diinstal) | 'web' (online) | 'lap' (jalan di laptop) | 'wait' (belum online)
 // r: nama repo GitHub, link: alamat lain, d: folder, o: file HTML lokal yang bisa langsung dibuka
@@ -76,7 +76,8 @@ const L='D:\\Claude_Folder\\', S=[
  {n:'Amajing Timestamp',s:'pwa',r:'p6v3-wq8n-t2kx',d:L+'timestamp',f:'Foto selfie absen/visit dengan cap jam, tanggal, alamat, dan koordinat, lalu bagikan ke WA.',k:'Kamera, GPS, OpenStreetMap/Nominatim, BigDataCloud'},
  {n:'Amajing Vault',s:'pwa',r:'cms7-d4fj-0vft',d:L+'vault',f:'Brankas file: mengunci file dengan password menjadi .amj. Bekerja tanpa internet.',k:'Enkripsi AES-256-GCM bawaan browser (Web Crypto)'},
  {n:'Penyusun Jadwal Sound',s:'pwa',r:'js-aqcajmfc',f:'Menyusun jadwal pelayan sound bulanan: tempel daftar izin dari grup WA, jadwal tersusun otomatis, lalu salin ke WA, CSV, atau cetak.',k:'JavaScript, data tersimpan di perangkat'},
- {n:'SongPlayer',s:'web',r:'SongPlayer',f:'Pemutar MP3/MP4 versi awal, hanya file sendiri. Sudah digantikan Amajing Player.',k:'HTML dan JavaScript'}
+ {n:'SongPlayer',s:'web',r:'SongPlayer',f:'Pemutar MP3/MP4 versi awal, hanya file sendiri. Sudah digantikan Amajing Player.',k:'HTML dan JavaScript'},
+ {n:'Kartu Ucapan',s:'pwa',r:'3g25-lhr2-a9b7',d:L+'amajing-situs\\natal',f:'Membuat kartu ucapan untuk 29 hari besar Indonesia, disimpan sebagai JPEG, GIF, atau MP4.',k:'Canvas, JavaScript'}
 ]},
 {id:'riset',t:'Riset market: aplikasi office-like',d:'Uji kemampuan membuat aplikasi seperti Microsoft Office. Rencananya Sheet, lalu Word, lalu PowerPoint.',x:[
  {n:'Amajing Sheet',s:'pwa',r:'k9rv-x8jl-e3qg',d:L+'sheet',f:'Spreadsheet seperti Excel: 130+ rumus, 9 jenis grafik, format Rupiah dan tanggal Indonesia, filter, urutkan, freeze, gabung sel, buka dan simpan .xlsx/.csv. Bekerja tanpa internet.',k:'JavaScript murni (mesin rumus, grafik, dan pembaca/penulis xlsx sendiri), IndexedDB'},
@@ -105,7 +106,8 @@ const L='D:\\Claude_Folder\\', S=[
  {n:'Visit Report',s:'pwa',r:'k7q2-vr9m-x4tz',d:L+'focus-visit',f:'Laporan Focus Store Visit format SOP (Star dan Dealer), survei harga, dan foto. Bisa diisi offline.',k:'Google Apps Script, Sheets, Drive',w:'Catatan terakhir: server Apps Script harus dipasang dulu agar data masuk ke Sheet.'},
  {n:'Katalog User (SRP)',s:'web',r:'Pricelist_User',d:L+'pricelist-ap',f:'Katalog produk ASUS untuk customer, hanya harga SRP. Bisa filter dan bandingkan.',k:'Data Excel pricelist, skrip PowerShell'},
  ...[['Victor','k7x3-ap','m4q9-agp'],['David','David-ap','David-agp'],['Kevin','kevin-ap','kevin-agp'],['Felicia','Felicia-ap','felicia-agp'],['Siswo','Siswo-ap','siswo-agp']].map(([n,a,g])=>(
- {n:'Katalog '+n+' (AP dan AGP)',s:'web',m:[['AP','Pricelist-'+a],['AGP','Pricelist-'+g]],f:'Katalog harga ASUS dengan nomor WhatsApp '+n+'. AP untuk customer/reseller, AGP untuk partner AGP.',k:'Data Excel pricelist, skill update-pricelist-asus, WhatsApp'}))
+ {n:'Katalog '+n+' (AP dan AGP)',s:'web',m:[['AP','Pricelist-'+a],['AGP','Pricelist-'+g]],f:'Katalog harga ASUS dengan nomor WhatsApp '+n+'. AP untuk customer/reseller, AGP untuk partner AGP.',k:'Data Excel pricelist, skill update-pricelist-asus, WhatsApp'})),
+ {n:'Cek Aplikasiku (Snapdragon)',s:'pwa',r:'oc38-66hv-qimq',d:L+'cek-snapdragon',f:'Mengecek aplikasi dan game yang jalan di laptop Snapdragon, untuk menjawab pertanyaan pembeli di toko.',k:'HTML dan JavaScript, data Linaro works-on-woa',w:'Belum diuji di unit Snapdragon asli.'}
 ]},
 {id:'jual',t:'Produk untuk dijual (perlu direview)',d:'Dibuat semalam 9 Desember 2026 untuk target penjualan. Kunci lisensi dicek di perangkat; link beli belum diisi.',x:[
  {n:'Halaman review',s:'web',r:'94uo-lktl-rkhy',d:L+'apps untuk di review\\halaman-link',f:'Satu halaman berisi link semua aplikasi batch ini untuk direview.',k:'HTML'},
@@ -118,11 +120,15 @@ const L='D:\\Claude_Folder\\', S=[
  {n:'Berkah Absen',s:'pwa',r:'Berkah-Absen',d:L+'absensi',f:'Absensi karyawan dengan foto dan radius lokasi, plus laporan aktivitas, untuk Berkah Media Technology.',k:'Google Apps Script, Sheets, Drive, GPS, peta OpenStreetMap',w:'Masih mode demo: alamat server belum diisi.'},
  {n:'Amajing Rekap PO',s:'pwa',r:'Rekap-PO',app:'app/',d:L+'rekap-po',f:'Mengubah chat pesanan WhatsApp menjadi rekap PO. Ada halaman promosi dan aplikasinya.',k:'Gemini lewat Apps Script, Sheets (lisensi)',w:'Masih mode demo: alamat server belum diisi.'},
  {n:'Amajing Ads',s:'web',r:'e87t-4erk-nvyy',app:'dasbor/',d:L+'ads-agency',f:'Agensi iklan AI untuk usaha lokal Malang: halaman promosi, pembuat contoh iklan, halaman pitch per toko, dan dasbor HP untuk menyetujui pesan dan mengelola calon klien.',k:'Canvas (template iklan), Apps Script, Google Sheet CRM',w:'Server Apps Script untuk dasbor belum dipasang.'},
- {n:'SiapNawar',s:'wait',b:'Belum diluncurkan',d:L+'ai-agents\\projects\\hpp-nonkuliner',f:'Menghitung harga order konveksi dan sablon custom. Dibuat oleh tim AI agent.',k:'Next.js, Supabase, Google Analytics, Vercel',w:'Belum resmi diluncurkan, jangan dibagikan dulu.'}
+ {n:'SiapNawar',s:'wait',b:'Belum diluncurkan',d:L+'ai-agents\\projects\\hpp-nonkuliner',f:'Menghitung harga order konveksi dan sablon custom. Dibuat oleh tim AI agent.',k:'Next.js, Supabase, Google Analytics, Vercel',w:'Belum resmi diluncurkan, jangan dibagikan dulu.'},
+ {n:'Amajing Prospek',s:'pwa',r:'h17u-sh1x-u3zn',d:L+'prospek',f:'Mencari dan menilai calon pelanggan di sekitar lokasi, lalu menyiapkan pesan penawaran.',k:'JavaScript, OpenStreetMap, Google Places dan Gemini (API key sendiri)'}
 ]},
 {id:'game',t:'Game',d:'Langsung main di browser.',x:[
  {n:'Neon Rush',s:'pwa',r:'Gamebalap',d:'D:\\Private\\_Ai Tools for sale\\Neon Rush - NFSU',f:'Balap jalanan malam 3D di kota Malang: tuning, drift, dan drag.',k:'Three.js, data peta Malang'},
  {n:'Mare Mortis',s:'pwa',r:'98qy-kjkw-jub0',d:L+'mare-mortis\\game',f:'Game tembak-menembak 3D melawan zombie di Bulan tahun 2130. Demo 3 misi dengan bos pertama, untuk HP dan laptop.',k:'Three.js, TypeScript, Vite, model dari Blender',w:'Masih demo versi 0.1.0, belum diuji di HP sungguhan.'},
+ {n:'Sky Golden Condotel',s:'pwa',r:'GoldenSkyCondotel',d:L+'golden-sky-hotel',f:'Simulasi hotel 3D: membangun hotel dari satu kamar sampai pencakar langit, plus keliling hotel.',k:'Three.js, Vite'},
+ {n:'Sentracom Rush',s:'pwa',r:'5d4i-5ngk-yf9r',d:L+'game-sentracom',f:'Game toko komputer 3D: lari, angkut barang, layani pembeli, dan kembangkan toko.',k:'Three.js, TypeScript, Vite'},
+ {n:'Toko Mitra (contoh Kumbang Biru)',s:'web',r:'alsb-f248-c911',d:L+'game-toko-mitra',f:'Versi game Toko Komputer yang bisa memakai nama toko klien, dengan voucher dan WhatsApp. Kumbang Biru Komputer adalah toko contoh, bukan toko sungguhan.',k:'Three.js, TypeScript, Vite'},
  {n:'Amajing Defender',s:'pwa',r:'wm9d-83sq-y1cx',d:L+'tower-defense',f:'Game tower defense: 10 level dan 8 jenis menara. Skor masuk ke Amajing Portal.',k:'Canvas, sprite dari Blender'},
  {n:'Warung Kopi Naik Kelas',s:'pwa',r:'ul8v-ddod-vdh3',d:L+'game-warung-kopi',f:'Simulasi usaha 30 hari, dari gerobak kopi menjadi kafe.',k:'Canvas 2D, Amajing Game Studio'},
  {n:'Ojek Hujan',s:'pwa',r:'5gcx-64k1-i1w1',d:L+'game-ojek-hujan',f:'Game ojek tampak atas di tengah hujan. Masih demo, pengembangan dihentikan.',k:'Canvas 2D, Amajing Game Studio'},
@@ -131,9 +137,20 @@ const L='D:\\Claude_Folder\\', S=[
  {n:'Dunia Awal',s:'web',r:'dunia-awal',d:L+'dunia-awal',f:'Simulasi dunia dari Adam dan Hawa sampai peradaban modern.',k:'Canvas 2D, AI berbasis aturan (tanpa API)'},
  {n:'Super Web Bros 2D',s:'web',r:'BelajarBikinGame',d:'D:\\Private\\_Ai Tools for sale\\Game Mario Bross',f:'Game platformer 2D, proyek belajar bikin game.',k:'HTML dan JavaScript'}
 ]},
+{id:'tes',t:'Tes dan kuis',d:'Tes ringan untuk mengenal diri. Hasilnya untuk refleksi dan hiburan.',x:[
+ {n:'Tes Kepribadian',s:'pwa',r:'5qof-xopw-3jzj',d:L+'tes-kepribadian',f:'20 soal untuk tahu tipe kepribadian: Melankolis, Sanguin, Koleris, atau Plegmatis, dengan penjelasan tiap jawaban.',k:'HTML dan JavaScript'},
+ {n:'Tes IQ',s:'pwa',r:'njvb-5tvp-ke9z',d:L+'tes-iq',f:'20 soal logika, angka, kata, dan hitungan, lengkap dengan skor, gaya berpikir, dan penjelasan tiap soal.',k:'HTML dan JavaScript'},
+ {n:'Tes Critical Thinking',s:'pwa',r:'0el3-l3z7-ietr',d:L+'tes-critical-thinking',f:'18 tantangan interaktif dengan skor 0 sampai 100, pembahasan, dan saran latihan.',k:'HTML dan JavaScript'},
+ {n:'Tes Kesiapan Karier di Era AI',s:'pwa',r:'r3vk-6dhw-nb7y',d:L+'tes-kesiapan-karier',f:'20 soal untuk tahu gaya menghadapi AI di dunia kerja.',k:'HTML dan JavaScript'},
+ {n:'Tes Tipe Healing dan Liburan',s:'pwa',r:'t2hq-9mzk-w4px',d:L+'tes-healing-liburan',f:'20 soal: Pencari Sunyi, Pemburu Kafe, Pejalan Pantai, atau Penjelajah Kota.',k:'HTML dan JavaScript'},
+ {n:'Tes Gaya Pasangan',s:'pwa',r:'b6jn-3ffe-8usa',d:L+'tes-gaya-pasangan',f:'20 soal tentang gaya dalam hubungan: Penyayang, Petualang, Perencana, atau Penjaga Ruang.',k:'HTML dan JavaScript'},
+ {n:'Tes Gaya Keuangan',s:'pwa',r:'x9dl-qr7v-c2hm',d:L+'tes-gaya-keuangan',f:'20 soal tentang kebiasaan memakai uang. Hanya refleksi, bukan saran keuangan.',k:'HTML dan JavaScript'},
+ {n:'Tes Usia Hati',s:'pwa',r:'p1ws-kt8e-y5ob',d:L+'tes-usia-hati',f:'20 soal lucu untuk tahu usia hati. Hanya hiburan.',k:'HTML dan JavaScript'}
+]},
 {id:'edu',t:'Edukasi',d:'Bahan belajar.',x:[
  {n:'Arsitek Alat Peraga SD Kelas 4',s:'web',r:'kelas4SD',f:'Membuat rancangan alat peraga dan kartu cetak untuk SD kelas 4 (Kurikulum Merdeka).',k:'Google AI Studio (API key sendiri)'},
- {n:'Amajing Tryout TKA',s:'wait',d:L+'tka',o:'tka/index.html',f:'Bank soal dan tryout TKA untuk SD (Matematika dan Bahasa Indonesia), rencananya dijual.',k:'JavaScript, Python (penyusun dan pengecek soal)'},
+ {n:'Amajing Tryout TKA',s:'pwa',r:'9hqr-u8vq-s9dz',d:L+'tka',f:'Bank soal dan tryout TKA untuk SD, SMP, SMA, dan UTBK, 3 tryout per jenjang. Rencananya dijual.',k:'JavaScript, Python (penyusun dan pengecek soal), Apps Script',w:'Masih menunggu review guru.'},
+ {n:'Bank Soal CPNS',s:'web',r:'h247-r6vb-d72p',d:L+'cpns',f:'1.030 soal latihan SKD CPNS 2026 (TWK, TIU, TKP) dengan jawaban dan penjelasan.',k:'HTML dan JavaScript, Python (penyusun soal)'},
  {n:'English for Work',s:'wait',d:L+'english-for-work',o:'english-for-work/index.html',f:'Kursus Bahasa Inggris untuk karyawan: video, kuis, dan nilai speaking oleh AI. Baru Lesson 1 yang punya naskah video.',k:'Gemini, Apps Script, Google Drive'},
  {n:'Teman Kuliah',s:'wait',d:L+'asisten-mahasiswa',o:'asisten-mahasiswa/index.html',f:'Asisten AI untuk mahasiswa dengan kode akses berlangganan. Masih demo.',k:'Claude atau Gemini, Apps Script, Sheets'}
 ]},
